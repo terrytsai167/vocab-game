@@ -12,7 +12,8 @@ const app = createApp({
     SpellTrial,
     BossBattle,
     TranslateTool,
-    HeroShopModal
+    HeroShopModal,
+    LittleMaryGame
   },
   setup() {
     // 1. 初始化讀取本機快取
@@ -207,6 +208,15 @@ const app = createApp({
         wordDelta: 0
       });
       saveUserData();
+    };
+
+    // 🎰 小瑪莉押注/退幣/得分：直接增減星幣 (不套用雙倍星幣券、不計入學習連勝)
+    const onMaryStarsChange = ({ userId, delta }) => {
+      const user = users.value.find(u => u.id === userId);
+      if (!user || !delta) return;
+      user.stars = Math.max(0, (user.stars || 0) + delta);
+      StorageService.saveLocalUsers(users.value);
+      StorageService.syncUserToCloud(user);
     };
 
     // 2. 儲存本機並觸發雲端背景同步
@@ -1363,7 +1373,7 @@ const app = createApp({
       users, currentUser, currentUserId, todayWordCount, showProfileModal, showPracticeModal, showShopModal,
       equippedGear, maxBossTime, currentBossInfo, streakTitle, treasureStatus, doubleStarRemainingSec,
       treasureChestPopup, openDailyTreasureChest, setTreasureTask, completeTreasureTask, clearTreasureTask,
-      onBuyItem, onEquipItem, onRollGacha,
+      onBuyItem, onEquipItem, onRollGacha, onMaryStarsChange,
       switchUser, onSaveUserSettings, onAddUser, onDeleteUser, onPracticeComplete, onPracticeError,
       currentBookWrongWordsCount, currentWordWrongCount, startWeaknessTraining, clearWrongWords,
       savedWordsCount, isCurrentWordFavorited, toggleFavoriteWord, addSavedWord, updateSavedWord, removeSavedWord, startSavedTraining,

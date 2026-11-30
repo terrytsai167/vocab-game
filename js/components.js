@@ -104,6 +104,9 @@ const NavBar = {
         <button @click="$emit('set-mode', 'translate')" 
                 :class="currentMode === 'translate' ? 'bg-purple-400 text-slate-950 -translate-y-0.5' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'"
                 class="pixel-btn px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-xs sm:text-sm font-bold">🌐 即時翻譯</button>
+        <button @click="$emit('set-mode', 'mary')" 
+                :class="currentMode === 'mary' ? 'bg-orange-400 text-slate-950 -translate-y-0.5' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'"
+                class="pixel-btn px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-xs sm:text-sm font-bold">🎰 小瑪莉</button>
       </div>
       <div class="pixel-box-sm bg-slate-900 px-3 py-1 text-amber-300 font-bold text-xs sm:text-sm flex items-center gap-1">
         <span>★ 星幣:</span><span class="pixel-en text-base">{{ stars }}</span>
